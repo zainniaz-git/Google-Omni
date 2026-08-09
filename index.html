@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Gemini Omni — AI Video Generator | DaVinci AI</title>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.css"
+/>
+<meta name="description" content="Generate realistic AI videos with advanced scene understanding. Create cinematic AI videos, animations, product demos and storytelling videos with Google Gemini Omni.">
+<link rel="shortcut icon" href="android-chrome-192x192.png" type="image/x-icon">
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============== SCROLL PROGRESS ============== -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+
+
+<!-- ============== NAVIGATION ============== -->
+<header class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="#top" class="nav-logo" aria-label="DaVinci AI home">
+      <span class="logo-icon"><img src="logo.png" alt=""></span>
+      <span class="logo-text">DaVinci AI</span>
+    </a>
+
+    <nav class="nav-center" aria-label="Primary">
+      <a href="#" class="nav-link">AI Image</a>
+      <a href="#" class="nav-link">AI Video</a>
+      <a href="#" class="nav-link">AI Editor</a>
+      <a href="#showcase" class="nav-link">Explore</a>
+      <a href="#" class="nav-link">Templates</a>
+      <a href="#" class="nav-link">Pricing</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="#" class="btn btn-ghost">Sign In</a>
+      <a href="#generator" class="btn btn-primary">
+        <span>Start Free Now</span>
+        <i class="fa-solid fa-arrow-right btn-arrow"></i>
+      </a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============== MOBILE MENU ============== -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav class="mobile-nav" aria-label="Mobile Primary">
+    <a href="#" class="mobile-link">AI Image</a>
+    <a href="#" class="mobile-link">AI Video</a>
+    <a href="#" class="mobile-link">AI Editor</a>
+    <a href="#showcase" class="mobile-link">Explore</a>
+    <a href="#" class="mobile-link">Templates</a>
+    <a href="#" class="mobile-link">Pricing</a>
+  </nav>
+  <div class="mobile-actions">
+    <a href="#" class="btn btn-ghost btn-block">Sign In</a>
+    <a href="#generator" class="btn btn-primary btn-block">
+      <span>Start Free Now</span>
+      <i class="fa-solid fa-arrow-right btn-arrow"></i>
+    </a>
+  </div>
+</div>
+
+<main id="top">
+<video src=""></video>
+  <!-- ============== BREADCRUMB ============== -->
+  <div class="breadcrumb-wrap">
+    <div class="breadcrumb reveal" data-reveal="fade-up">
+      <a href="#" class="crumb">Home</a>
+      <i class="fa-solid fa-chevron-right crumb-sep"></i>
+      <a href="#" class="crumb">Video Generator</a>
+      <i class="fa-solid fa-chevron-right crumb-sep"></i>
+      <span class="crumb crumb-current">Google Omni</span>
+    </div>
+  </div>
+
+  <!-- ============== HERO ============== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow reveal" data-reveal="fade-up">Generate realistic AI videos with advanced scene understanding</p>
+      <h1 class="hero-title">
+        <span class="reveal-word" data-reveal="fade-up" style="--d:0">Google</span>
+        <span class="reveal-word" data-reveal="fade-up" style="--d:1">Gemini</span>
+        <span class="reveal-word hero-title-accent" data-reveal="fade-up" style="--d:2">Omni</span>
+      </h1>
+      <p class="hero-desc reveal" data-reveal="fade-up" data-delay="300">
+        Create cinematic AI videos, realistic animations, product demos, educational content, and
+        storytelling videos with advanced multimodal video generation.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============== AI PROMPT GENERATOR ============== -->
+  <section class="generator" id="generator">
+    <div class="generator-box reveal" data-reveal="scale" data-delay="400">
+      <div class="generator-top">
+        <textarea
+          id="promptInput"
+          class="prompt-input"
+          placeholder="Describe the video you want to create..."
+          maxlength="500"
+          rows="2"
+          aria-label="Describe the video you want to create"
+        ></textarea>
+      </div>
+
+      <div class="chip-row" id="chipRow">
+        <button class="chip" type="button" data-prompt="A cinematic product ad with dramatic studio lighting and slow camera pans">
+          <i class="fa-solid fa-film"></i> Cinematic product ad
+        </button>
+        <button class="chip" type="button" data-prompt="A futuristic city at night with flying vehicles and neon reflections">
+          <i class="fa-solid fa-city"></i> Futuristic city
+        </button>
+        <button class="chip" type="button" data-prompt="A short emotional film about a traveler returning home after years away">
+          <i class="fa-solid fa-clapperboard"></i> Short film
+        </button>
+        <button class="chip" type="button" data-prompt="An energetic vertical social media video with bold captions and quick cuts">
+          <i class="fa-solid fa-mobile-screen"></i> Social media video
+        </button>
+      </div>
+
+      <div class="generator-toolbar">
+        <div class="toolbar-left">
+          <button class="tool-btn" type="button" aria-label="Upload image">
+            <i class="fa-regular fa-image"></i>
+            <span>Upload image</span>
+          </button>
+          <button class="tool-btn" type="button" aria-label="Add reference">
+            <i class="fa-solid fa-plus"></i>
+            <span>Add reference</span>
+          </button>
+        </div>
+
+        <div class="toolbar-center">
+          <button class="model-select" type="button" aria-haspopup="listbox">
+            <i class="fa-solid fa-sparkles"></i>
+            <span>Google Gemini Omni</span>
+            <i class="fa-solid fa-chevron-down model-caret"></i>
+          </button>
+        </div>
+
+        <div class="toolbar-right">
+          <span class="char-counter" id="charCounter">0 / 500</span>
+          <button class="btn btn-primary btn-generate" id="generateBtn" type="button" disabled>
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span id="generateBtnText">Generate Video</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Generated preview appears here -->
+    <div class="preview-card" id="previewCard" aria-live="polite"></div>
+  </section>
+
+  <!-- ============== FEATURE HIGHLIGHTS ============== -->
+  <section class="section features">
+    <div class="section-head">
+      <h2 class="section-title reveal" data-reveal="fade-up">Why creators choose Google Gemini Omni</h2>
+      <p class="section-sub reveal" data-reveal="fade-up" data-delay="100">
+        Powerful AI video generation designed for realistic, consistent, production-quality results.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-card spotlight-card reveal" data-reveal="fade-up" data-delay="0">
+        <span class="card-number">01</span>
+        <div class="feature-icon"><i class="fa-solid fa-eye"></i></div>
+        <h3>Advanced scene understanding</h3>
+        <p>Recognizes objects, depth, and context to generate coherent, believable environments.</p>
+        <span class="feature-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </article>
+
+      <article class="feature-card spotlight-card reveal" data-reveal="fade-up" data-delay="100">
+        <span class="card-number">02</span>
+        <div class="feature-icon"><i class="fa-solid fa-person-running"></i></div>
+        <h3>Natural motion and consistency</h3>
+        <p>Fluid, physically accurate motion that stays consistent across every frame.</p>
+        <span class="feature-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </article>
+
+      <article class="feature-card spotlight-card reveal" data-reveal="fade-up" data-delay="200">
+        <span class="card-number">03</span>
+        <div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <h3>Multimodal creativity</h3>
+        <p>Combine text, images, and references to guide generation with total creative control.</p>
+        <span class="feature-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </article>
+
+      <article class="feature-card spotlight-card reveal" data-reveal="fade-up" data-delay="300">
+        <span class="card-number">04</span>
+        <div class="feature-icon"><i class="fa-solid fa-clapperboard"></i></div>
+        <h3>Production-quality results</h3>
+        <p>Sharp, cinematic output ready for real campaigns, films, and social content.</p>
+        <span class="feature-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============== HOW IT WORKS ============== -->
+  <section class="section how-it-works">
+    <div class="section-head">
+      <h2 class="section-title reveal" data-reveal="fade-up">How to create with Google Gemini Omni</h2>
+      <p class="section-sub reveal" data-reveal="fade-up" data-delay="100">
+        Create realistic AI videos in just a few simple steps.
+      </p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-text reveal" data-reveal="fade-right">
+          <span class="step-number">01</span>
+          <h3>Open DaVinci AI Toolkit</h3>
+          <p>Access the AI video generator and start creating.</p>
+        </div>
+        <div class="step-visual reveal" data-reveal="scale">
+          <img src="step 1.webp.png" alt="Opening the DaVinci AI Toolkit interface">
+        </div>
+      </div>
+
+      <div class="step step-reverse">
+        <div class="step-visual reveal" data-reveal="scale">
+          <img src="hat.png" alt="Entering a prompt or reference image">
+        </div>
+        <div class="step-text reveal" data-reveal="fade-left">
+          <span class="step-number">02</span>
+          <h3>Add images or enter a prompt</h3>
+          <p>Describe your idea using natural language or provide visual references.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-text reveal" data-reveal="fade-right">
+          <span class="step-number">03</span>
+          <h3>Generate and download</h3>
+          <p>Generate multiple variations, select your favorite result, and continue refining.</p>
+        </div>
+        <div class="step-visual reveal" data-reveal="scale">
+          <img src="image_700x550px.png" alt="Generating and downloading the finished video">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== VISUAL SHOWCASE ============== -->
+  <section class="section showcase" id="showcase">
+    <div class="section-head">
+      <h2 class="section-title reveal" data-reveal="fade-up">Made with Google Gemini Omni</h2>
+      <p class="section-sub reveal" data-reveal="fade-up" data-delay="100">
+        A glimpse of what's possible — from cinematic scenes to product stories.
+      </p>
+    </div>
+
+    <div class="showcase-grid">
+      <article class="showcase-card reveal" data-reveal="fade-up" data-delay="0">
+        <div class="showcase-media">
+          <img src="1.webp" alt="Cinematic AI generated scene">
+          <button class="play-btn" aria-label="Play preview"><i class="fa-solid fa-play"></i></button>
+        </div>
+        <div class="showcase-info">
+          <span class="showcase-tag">Cinematic</span>
+          <p>A moody, atmospheric short scene with natural lighting.</p>
+        </div>
+      </article>
+
+      <article class="showcase-card reveal" data-reveal="fade-up" data-delay="100">
+        <div class="showcase-media">
+          <img src="who-is-2.webp" alt="Product AI generated video">
+          <button class="play-btn" aria-label="Play preview"><i class="fa-solid fa-play"></i></button>
+        </div>
+        <div class="showcase-info">
+          <span class="showcase-tag">Product</span>
+          <p>Studio-quality product motion with realistic reflections.</p>
+        </div>
+      </article>
+
+      <article class="showcase-card reveal" data-reveal="fade-up" data-delay="200">
+        <div class="showcase-media">
+          <img src="who-is-3.webp" alt="Storytelling AI generated video">
+          <button class="play-btn" aria-label="Play preview"><i class="fa-solid fa-play"></i></button>
+        </div>
+        <div class="showcase-info">
+          <span class="showcase-tag">Storytelling</span>
+          <p>Character-driven narrative with consistent framing.</p>
+        </div>
+      </article>
+
+      <article class="showcase-card reveal" data-reveal="fade-up" data-delay="300">
+        <div class="showcase-media">
+          <img src="who-is-4.webp" alt="Marketing AI generated video">
+          <button class="play-btn" aria-label="Play preview"><i class="fa-solid fa-play"></i></button>
+        </div>
+        <div class="showcase-info">
+          <span class="showcase-tag">Marketing</span>
+          <p>Bold, high-energy edits built for social campaigns.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============== WHO IS IT FOR ============== -->
+  <section class="section audience">
+    <div class="section-head">
+      <h2 class="section-title reveal" data-reveal="fade-up">Who is Google Gemini Omni for?</h2>
+    </div>
+
+    <div class="audience-grid">
+      <article class="audience-card reveal" data-reveal="fade-up" data-delay="0">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTanAH1juj1-3_MpL2sZzawAewWNcvX9dGlZ-FYQJZPJ-1Dwv9uQUhZaicd&s=10" alt="Filmmaker working on a cinematic scene">
+        <div class="audience-overlay"></div>
+        <div class="audience-content">
+          <span class="audience-tag">For Filmmakers</span>
+          <h3>Filmmakers &amp; Storytellers</h3>
+          <p>Create cinematic scenes, realistic animations, short films, and visual storytelling.</p>
+          <span class="audience-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </article>
+
+      <article class="audience-card reveal" data-reveal="fade-up" data-delay="100">
+        <img src="https://media.istockphoto.com/id/2191092727/photo/marketing-professionals-collaborating-on-project-in-modern-office.jpg?s=612x612&w=0&k=20&c=KmZcOp4RREmrapzChEtZJ3W1si_vcAiMUeg195kG30I=" alt="Marketing team reviewing a product video">
+        <div class="audience-overlay"></div>
+        <div class="audience-content">
+          <span class="audience-tag">For Brands</span>
+          <h3>Brands &amp; Marketing Teams</h3>
+          <p>Produce product demonstrations, advertisements, promotional videos, and social content.</p>
+          <span class="audience-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </article>
+
+      <article class="audience-card reveal" data-reveal="fade-up" data-delay="200">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZ9Jwj4WYPLoxMLiIaU3Du4aI99qQhwPElhn0C1W__X8zkiC4wVRyqLIwL&s=10" alt="Educator creating a video tutorial">
+        <div class="audience-overlay"></div>
+        <div class="audience-content">
+          <span class="audience-tag">For Educators</span>
+          <h3>Educators &amp; Content Creators</h3>
+          <p>Create explainers, tutorials, presentations, and engaging educational content.</p>
+          <span class="audience-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============== POWERFUL FEATURES GRID ============== -->
+  <section class="section powerful-features">
+    <div class="section-head">
+      <h2 class="section-title reveal" data-reveal="fade-up">Powerful features</h2>
+      <p class="section-sub reveal" data-reveal="fade-up" data-delay="100">
+        Everything you need to create polished AI video content.
+      </p>
+    </div>
+
+    <div class="pf-grid">
+      <div class="pf-card reveal" data-reveal="fade-up" data-delay="0">
+        <span class="pf-bg-text">01</span>
+        <i class="fa-solid fa-eye pf-icon"></i>
+        <h4>Advanced scene understanding</h4>
+        <p>Coherent environments generated from context.</p>
+      </div>
+      <div class="pf-card reveal" data-reveal="fade-up" data-delay="100">
+        <span class="pf-bg-text">02</span>
+        <i class="fa-solid fa-wave-square pf-icon"></i>
+        <h4>Natural motion consistency</h4>
+        <p>Smooth, physically believable movement.</p>
+      </div>
+      <div class="pf-card reveal" data-reveal="fade-up" data-delay="200">
+        <span class="pf-bg-text">03</span>
+        <i class="fa-solid fa-shapes pf-icon"></i>
+        <h4>Multimodal video creation</h4>
+        <p>Blend text and image references seamlessly.</p>
+      </div>
+      <div class="pf-card reveal" data-reveal="fade-up" data-delay="300">
+        <span class="pf-bg-text">04</span>
+        <i class="fa-solid fa-gem pf-icon"></i>
+        <h4>Production-quality output</h4>
+        <p>Sharp results ready to publish anywhere.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FINAL CTA ============== -->
+  <section class="final-cta">
+    <div class="cta-blobs" aria-hidden="true">
+      <span class="blob blob-1"></span>
+      <span class="blob blob-2"></span>
+      <span class="blob blob-3"></span>
+    </div>
+    <div class="cta-inner">
+      <h2 class="reveal" data-reveal="fade-up">Bring your vision to life.</h2>
+      <p class="reveal" data-reveal="fade-up" data-delay="100">
+        Create cinematic AI videos with powerful scene understanding and natural motion.
+      </p>
+      <a href="#generator" class="btn btn-cta reveal" data-reveal="fade-up" data-delay="200">
+        <span>Get Started for Free</span>
+        <i class="fa-solid fa-arrow-right btn-arrow"></i>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#top" class="nav-logo">
+        <span class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+        <span class="logo-text">DaVinci AI</span>
+      </a>
+      <p>The all-in-one AI toolkit for generating images, videos, and creative content.</p>
+      <div class="social-row">
+        <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>Models</h5>
+      <a href="#">Nano Banana</a>
+      <a href="#">Nano Banana Pro</a>
+      <a href="#">Seedream</a>
+      <a href="#">DaVinci Ultra</a>
+      <a href="#">Grok Imagine</a>
+      <a href="#">Kling</a>
+      <a href="#">Veo</a>
+      <a href="#">Sora</a>
+    </div>
+
+    <div class="footer-col">
+      <h5>Features</h5>
+      <a href="#">Image to Video</a>
+      <a href="#">Text to Video</a>
+      <a href="#">Text to Image</a>
+      <a href="#">Image to Image</a>
+      <a href="#">Image Upscale</a>
+      <a href="#">Change Background</a>
+      <a href="#">Resize Image</a>
+      <a href="#">Restyle Image</a>
+      <a href="#">Relight Image</a>
+    </div>
+
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="#">Pricing</a>
+      <a href="#">Contact</a>
+      <a href="#">Privacy</a>
+      <a href="#">Refund</a>
+      <a href="#">Cookies</a>
+      <a href="#">Terms</a>
+      <a href="#">About Us</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 DaVinci AI. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ============== BACK TO TOP ============== -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+<script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
